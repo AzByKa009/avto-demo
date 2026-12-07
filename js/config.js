@@ -1,0 +1,2 @@
+/* Реквизиты для политики и согласия (демо) */
+window.SITE = { demo: true, brand: { name: 'Три берега', legalName: 'ООО «Три берега»', contractPrefix: 'ТБ' }, legal: { inn: '5400000000', kpp: '540001001', ogrn: '1235400000000', address: 'г. Новосибирск, ул. Большевистская, 101', bank: '', account: '', bik: '' }, contacts: { email: 'demo@example.com', phone: '+7 900 000-00-00' }, city: { name: 'Новосибирск' } };

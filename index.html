@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Три берега — машины из Кореи, Китая и Японии в Новосибирске</title>
+<meta name="description" content="Демо сайта автосалона: машины в наличии и под заказ из Кореи, Китая и Японии, расчёт под ключ, договор и трекер «где моя машина».">
+<!-- Демо: закрыто от поисковиков. На сайте клиента noindex убрать -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f5f1">
+<meta property="og:title" content="Три берега — демо сайта автосалона">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/brygada1918-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golostext-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/car-zeekr-1200.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="top">
+  <a class="mark" href="#main" aria-label="Три берега, на главную">Три&nbsp;берега</a>
+  <nav class="top__nav" aria-label="Разделы">
+    <a href="#stock">В наличии</a>
+    <a href="#route">Путь машины</a>
+    <a href="#calc">Расчёт</a>
+    <a href="#track">Где моя машина</a>
+  </nav>
+  <a class="top__tel" href="tel:+79000000000">+7 900 000-00-00</a>
+  <a class="btn btn--seal btn--sm top__cta" href="#lead">Подобрать машину</a>
+</header>
+
+<p class="demo-note" role="note">Это демо сайта. Компания, цены и отзывы выдуманы, фото для примера. Под вас подставим ваше.</p>
+
+<main id="main">
+
+<!-- 1. Первый экран -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero__text">
+    <h1 id="hero-h" class="hero__h">Машины из&nbsp;Кореи, Китая и&nbsp;Японии. <em>В наличии и&nbsp;под заказ.</em></h1>
+    <p class="hero__lead">Салон на Большевистской, 101 в Новосибирске. Двенадцать машин стоят на площадке, их можно посмотреть сегодня. Любую другую привезём по договору за 32 дня, а цену под ключ назовём до задатка.</p>
+    <div class="hero__act">
+      <a class="btn btn--seal" href="#stock">Смотреть машины</a>
+      <a class="btn btn--line" href="#calc">Посчитать свою</a>
+    </div>
+  </div>
+  <figure class="hero__fig">
+    <div class="hero__ph" data-depth="0.08"><img src="img/car-zeekr-1200.webp" srcset="img/car-zeekr-600.webp 600w, img/car-zeekr-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 58vw" width="1200" height="643" alt="Zeekr 001 серого цвета на парковке" fetchpriority="high"></div>
+    <figcaption class="hero__cap"><span class="stamp" aria-hidden="true">Лот<b>07</b></span>Zeekr 001, 2024 · в&nbsp;наличии · 4&nbsp;290&nbsp;000&nbsp;₽</figcaption>
+  </figure>
+</section>
+
+<!-- 2. Каталог -->
+<section class="stock" id="stock" aria-labelledby="stock-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 id="stock-h" class="h2">Стоят на площадке</h2>
+      <p class="sec-head__p">Цена в карточке уже под ключ: с пошлиной, утильсбором и учётом в ГИБДД. Перед покупкой даём лист аукциона и отчёт по VIN.</p>
+    </header>
+    <ol class="lots" id="lots"></ol>
+    <p class="stock__more">Не нашли свою? <a href="#lead">Опишите машину</a>, пришлём 3–5 вариантов с аукционов за два дня.</p>
+  </div>
+</section>
+
+<!-- 3. Пик: путь машины -->
+<section class="route" id="route" aria-labelledby="route-h">
+  <div class="route__stage">
+    <h2 id="route-h" class="route__h">Как мы везём машину <span class="route__days"><b id="day">1</b> из 32 дней</span></h2>
+    <ol class="route__frames" id="frames">
+      <li class="frame"><img src="img/ch-auction-1400.webp" srcset="img/ch-auction-800.webp 800w, img/ch-auction-1400.webp 1400w, img/ch-auction-1900.webp 1900w" sizes="100vw" width="1400" height="1167" alt="Площадка аукциона в Японии: сотни машин рядами" loading="lazy" decoding="async"><div class="frame__cap"><span class="frame__d">дни 1–3</span><h3>Аукцион</h3><p>Присылаем 3–5 лотов с листом аукциона. Ставим только на ту машину, которую выбрали вы.</p></div></li>
+      <li class="frame"><img src="img/ch-port-1600.webp" srcset="img/ch-port-900.webp 900w, img/ch-port-1600.webp 1600w, img/ch-port-2400.webp 2400w" sizes="100vw" width="1600" height="900" alt="Судно-автовоз ночью у причала" loading="lazy" decoding="async"><div class="frame__cap"><span class="frame__d">дни 6–9</span><h3>Порт</h3><p>Машину грузят на судно. Вы получаете коносамент, в нём записан VIN вашей машины.</p></div></li>
+      <li class="frame"><img src="img/hero-ship-1600.webp" srcset="img/hero-ship-900.webp 900w, img/hero-ship-1600.webp 1600w, img/hero-ship-2400.webp 2400w" sizes="100vw" width="1600" height="1200" alt="Судно-автовоз в море на закате" loading="lazy" decoding="async"><div class="frame__cap"><span class="frame__d">дни 10–12</span><h3>Море</h3><p>Судно идёт во Владивосток. Груз застрахован, полис лежит в документах трекера.</p></div></li>
+      <li class="frame"><img src="img/ch-customs-1600.webp" srcset="img/ch-customs-900.webp 900w, img/ch-customs-1600.webp 1600w, img/ch-customs-2400.webp 2400w" sizes="100vw" width="1600" height="900" alt="Золотой мост во Владивостоке" loading="lazy" decoding="async"><div class="frame__cap"><span class="frame__d">дни 13–17</span><h3>Таможня</h3><p>Брокер подаёт декларацию. Пошлину вы платите напрямую по квитанции ФТС, без нашей наценки.</p></div></li>
+      <li class="frame"><img src="img/ch-truck-1600.webp" srcset="img/ch-truck-900.webp 900w, img/ch-truck-1600.webp 1600w, img/ch-truck-2400.webp 2400w" sizes="100vw" width="1600" height="1003" alt="Автовоз с машинами на шоссе" loading="lazy" decoding="async"><div class="frame__cap"><span class="frame__d">дни 18–30</span><h3>Автовоз</h3><p>Машина едет в Новосибирск. Где она сейчас, видно в трекере, отметки раз в 2–3 дня.</p></div></li>
+      <li class="frame"><img src="img/ch-keys-1400.webp" srcset="img/ch-keys-800.webp 800w, img/ch-keys-1400.webp 1400w, img/ch-keys-2250.webp 2250w" sizes="100vw" width="1400" height="788" alt="Передача ключа от машины" loading="lazy" decoding="async"><div class="frame__cap"><span class="frame__d">день 32</span><h3>Ключи</h3><p>Осматриваем машину вместе и подписываем акт. За нашу работу вы платите только после этого.</p></div></li>
+    </ol>
+    <div class="route__line" aria-hidden="true"><i id="route-fill"></i></div>
+  </div>
+</section>
+
+<!-- 4. Расчёт -->
+<section class="calc" id="calc" aria-labelledby="calc-h">
+  <div class="wrap calc__grid">
+    <div class="calc__intro">
+      <h2 id="calc-h" class="h2">Сколько выйдет под&nbsp;ключ</h2>
+      <p>Введите цену лота и параметры машины. Каждая строка — отдельный платёж, без «прочих расходов». Курсы на 01.12.2026.</p>
+      <form class="calc__form" id="calc-form" novalidate>
+        <fieldset><legend>Откуда</legend><div class="seg" id="c-country">
+          <label><input type="radio" name="country" value="kr" checked><span>Корея</span></label>
+          <label><input type="radio" name="country" value="cn"><span>Китай</span></label>
+          <label><input type="radio" name="country" value="jp"><span>Япония</span></label>
+        </div></fieldset>
+        <label class="f"><span>Цена на площадке</span><span class="inp"><input id="c-price" inputmode="numeric" autocomplete="off"><i id="c-cur">₩</i></span></label>
+        <fieldset><legend>Возраст машины</legend><div class="seg">
+          <label><input type="radio" name="age" value="u3"><span>до 3 лет</span></label>
+          <label><input type="radio" name="age" value="3to5" checked><span>3–5 лет</span></label>
+          <label><input type="radio" name="age" value="o5"><span>старше 5</span></label>
+        </div></fieldset>
+        <div class="pair">
+          <label class="f"><span>Объём, см³</span><span class="inp"><input id="c-cc" inputmode="numeric" autocomplete="off" value="1 999"></span></label>
+          <label class="f"><span>Мощность, л. с.</span><span class="inp"><input id="c-hp" inputmode="numeric" autocomplete="off" value="160"></span></label>
+        </div>
+      </form>
+    </div>
+    <div class="bill" aria-live="polite">
+      <dl class="bill__rows" id="c-rows"></dl>
+      <p class="bill__total"><span>Итого под ключ</span><b id="c-total">—</b></p>
+      <p class="bill__note">Предварительный расчёт. Точную сумму назовём после проверки конкретной машины: курс и ставки меняются.</p>
+      <a class="btn btn--seal btn--wide" href="#lead" id="c-send">Отправить расчёт менеджеру</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Трекер -->
+<section class="track" id="track" aria-labelledby="track-h">
+  <div class="wrap track__grid">
+    <div>
+      <h2 id="track-h" class="h2">Где сейчас ваша машина</h2>
+      <p>У каждого клиента своя страница по номеру договора: этап, фото с площадки и документы. Попробуйте номер <button class="link" type="button" id="t-try">ТБ-0412</button>.</p>
+      <form class="track__form" id="t-form" novalidate>
+        <label class="sr" for="t-in">Номер договора</label>
+        <input id="t-in" autocomplete="off" spellcheck="false" placeholder="Номер договора, например ТБ-0412">
+        <button class="btn btn--ink" type="submit">Найти</button>
+      </form>
+      <p class="track__err" id="t-err" role="status" aria-live="polite"></p>
+    </div>
+    <article class="ticket" id="ticket" hidden>
+      <header class="ticket__head"><span id="t-no"></span><span class="ticket__demo">пример</span></header>
+      <h3 class="ticket__car" id="t-car"></h3>
+      <p class="ticket__st" id="t-st"></p>
+      <ol class="ticket__steps" id="t-steps"></ol>
+    </article>
+  </div>
+</section>
+
+<!-- 6. Договор и отзывы -->
+<section class="trust" aria-labelledby="trust-h">
+  <div class="wrap trust__grid">
+    <div class="trust__deal">
+      <h2 id="trust-h" class="h2">Что записано в договоре</h2>
+      <ul class="deal">
+        <li><b>Потолок цены.</b> Дороже названной суммы машину не выкупаем, даже если на аукционе «почти она».</li>
+        <li><b>Задаток 50 000 ₽ возвращаем,</b> если за 30 дней не нашли машину в вашем бюджете.</li>
+        <li><b>Пошлину вы платите сами</b> по квитанции таможни. Мы её не перепродаём.</li>
+        <li><b>Оплата нашей работы — после акта.</b> Пока не подписали выдачу, вы нам ничего не должны.</li>
+      </ul>
+    </div>
+    <div class="quotes" aria-label="Отзывы, демо">
+      <blockquote class="q q--big"><p>Взяли Palisade через них. Каждый вечер смотрел в трекере, где машина, а на выдаче пробег сошёлся с листом аукциона до километра.</p><footer>Андрей, Hyundai Palisade 2023 · отзыв для примера</footer></blockquote>
+      <blockquote class="q"><p>Посчитали под ключ до задатка, итог разошёлся на 9 тысяч из-за курса. Предупредили заранее.</p><footer>Марина, Honda Vezel · отзыв для примера</footer></blockquote>
+      <blockquote class="q"><p>Брал Alphard из Японии. Фото с площадки прислали в тот же день, что выкупили.</p><footer>Олег, Toyota Alphard · отзыв для примера</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Заявка -->
+<section class="lead" id="lead" aria-labelledby="lead-h">
+  <div class="wrap lead__grid">
+    <h2 id="lead-h" class="lead__h">Расскажите, какую машину ищете. Перезвоним за&nbsp;15&nbsp;минут.</h2>
+    <form class="lead__form" id="l-form" novalidate>
+      <label class="f"><span>Как вас зовут</span><span class="inp"><input id="l-name" autocomplete="given-name"></span></label>
+      <label class="f"><span>Телефон</span><span class="inp"><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"></span></label>
+      <label class="f f--wide"><span>Машина и бюджет</span><span class="inp"><input id="l-car" placeholder="Например, Kia K5 до 3 млн"></span></label>
+      <label class="consent"><input type="checkbox" id="l-ok"> <span>Согласен на <a href="consent.html">обработку персональных данных</a></span></label>
+      <div class="lead__act">
+        <button class="btn btn--seal" type="submit" data-to="wa">Отправить в WhatsApp</button>
+        <button class="btn btn--line-paper" type="submit" data-to="tg">В Telegram</button>
+      </div>
+      <p class="lead__err" id="l-err" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div><p class="mark mark--foot">Три берега</p><p>Новосибирск, ул. Большевистская, 101 · каждый день 10:00–20:00<br><a href="tel:+79000000000">+7 900 000-00-00</a></p></div>
+    <div><p>ООО «Три берега» (демо) · ИНН 5400000000 · ОГРН 1235400000000</p><p><a href="privacy.html">Политика обработки данных</a></p></div>
+    <p class="foot__credits">Фото: Wikimedia Commons — FPTI (CC0), Laitr Keiows (CC BY 3.0), Martin Damboldt (CC0), Vyacheslav Bukharov (CC BY-SA 4.0), Dillan Payne (CC BY-SA 4.0), Kaboompics (CC0), TTTNIS (CC0), JustAnotherCarDesigner (CC0), Calreyn88 (CC0), Damian B Oh (CC BY-SA 4.0). Фото обрезаны, номера размыты.</p>
+  </div>
+</footer>
+</body>
+</html>
