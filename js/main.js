@@ -9,6 +9,16 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- демо под клиента: ?b=Название ---------- */
+  const brand = (new URLSearchParams(location.search).get('b') || '').replace(/[<>"]/g, '').trim().slice(0, 40);
+  if (brand) {
+    $$('.mark').forEach((el) => { el.textContent = brand; });
+    const home = $('a.mark'); if (home) home.setAttribute('aria-label', brand + ', на главную');
+    document.title = document.title.replace('Три берега', brand);
+    $$('footer p').forEach((p) => { const n = p.firstChild; if (n && n.nodeType === 3 && n.textContent.includes('ООО «Три берега»')) n.textContent = n.textContent.replace('ООО «Три берега»', '«' + brand + '»'); });
+    const note = $('.demo-note'); if (note) note.textContent = 'Это демо сайта для «' + brand + '». Цены, отзывы и фото пока примерные, подставим ваши.';
+  }
+
   /* ---------- данные демо ---------- */
   const PHONE = '79000000000', TG = 'tri_berega_demo';
   const LOTS = [
