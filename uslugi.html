@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Пример сайта</title>
+<style>
+:root{--bg:#f3f1ec;--ink:#16211f;--mut:#5d6966;--card:#fff;--ac:#0b6e6e;--ac2:#d9f0ec;--line:#d8d8d0}
+body.pam{--bg:#efedea;--ink:#1d1c1f;--mut:#66636a;--ac:#3b3a46;--ac2:#e2e0e6;--line:#d6d3d0}
+body.teh{--bg:#f4f2ea;--ink:#1c1a12;--mut:#686451;--ac:#b35c00;--ac2:#ffe9c7;--line:#dcd7c4}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.w{max-width:1120px;margin:auto;padding:0 20px}header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}header .w{display:flex;gap:20px;align-items:center;height:64px}
+.logo{font-weight:750;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.city{color:var(--mut);margin-left:auto;white-space:nowrap}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:14px 22px;font:600 16px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s}.btn:active{transform:scale(.97)}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:64px 0 72px}h1{font-size:clamp(34px,5.4vw,60px);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}.hero p{color:var(--mut);font-size:19px;margin:20px 0 28px;max-width:32em}
+.art{background:var(--ac2);border-radius:20px;overflow:hidden}.art svg{display:block;width:100%;height:auto}
+section{padding:56px 0}h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.015em;margin-bottom:24px;text-wrap:balance}
+.calc{background:var(--card);border-radius:20px;padding:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px}.f{margin-bottom:22px}label{display:block;font-weight:600;margin-bottom:8px}select,input[type=text],input[type=tel]{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:inherit}input[type=range]{width:100%;accent-color:var(--ac);height:32px}.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:20px;height:20px;accent-color:var(--ac)}
+.sum{background:var(--ac2);border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:center}.sum b{font-size:clamp(32px,4.4vw,46px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}.sum small{color:var(--mut);margin:8px 0 20px}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.it{background:var(--card);border-radius:16px;padding:22px}.it svg{width:100%;height:150px;background:var(--bg);border-radius:10px;margin-bottom:16px}.it h3{font-size:20px;margin-bottom:4px}.it p{color:var(--mut)}.it strong{display:block;margin-top:12px}
+form{max-width:520px}form .f{margin-bottom:14px}#ok{margin-top:16px;padding:16px;border-radius:12px;background:var(--ac2);display:none}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:15px}
+@media(max-width:800px){.hero,.calc{grid-template-columns:1fr;gap:28px}.hero{padding:36px 0 40px}.list{grid-template-columns:1fr}.calc{padding:20px}section{padding:36px 0}header .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="w"><span class="logo" id="b"></span><span class="city" id="c"></span><a class="btn" href="#z">Оставить заявку</a></div></header>
+<main class="w"><div class="hero"><div><h1 id="h"></h1><p id="s"></p><a class="btn" href="#k">Рассчитать цену</a></div><div class="art" id="art"></div></div>
+<section id="k"><h2>Предварительный расчёт</h2><div class="calc"><div id="flds"></div><div class="sum"><b id="sum"></b><small>Цены для примера. На вашем сайте будут ваши.</small><a class="btn" href="#z">Отправить расчёт</a></div></div></section>
+<section><h2 id="lh"></h2><div class="list" id="list"></div></section>
+<section id="z"><h2>Заявка</h2><form id="fm"><div class="f"><label for="n">Имя</label><input type="text" id="n" autocomplete="off"></div><div class="f"><label for="t">Телефон</label><input type="tel" id="t" autocomplete="off"></div><button class="btn">Отправить</button><div id="ok" role="status"></div></form></section></main>
+<footer><div class="w">Пример сайта. Форма ничего не отправляет и не сохраняет.</div></footer>
+<script>
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i),rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const stone=(d,x='')=>`<svg viewBox="0 0 200 150" aria-hidden="true"><path d="${d}" fill="var(--ac)"/><path d="M50 128h100v10H50z" fill="var(--mut)"/>${x}</svg>`;
+const mach=p=>`<svg viewBox="0 0 200 150" aria-hidden="true"><g fill="var(--ac)">${p}</g><g fill="var(--ink)"><circle cx="65" cy="118" r="15"/><circle cx="135" cy="118" r="15"/></g></svg>`;
+const well=(d,l)=>`<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M0 40h200v110H0z" fill="var(--ac2)"/><path d="M0 ${d}h200v${150-d}H0z" fill="var(--ac)" opacity=".35"/><path d="M94 22h12v${d}H94z" fill="var(--ink)"/>${l}</svg>`;
+const D={
+skv:{t:'Бурение скважин на воду',s:'Укажите глубину и что нужно сделать. Цену видно сразу, до звонка и выезда.',lh:'Что можно заказать',
+f:[['r','Глубина, м',10,120,35],['s','Скважина',[['На песок',2800],['Артезианская',3300]]],['c','Обустройство под ключ',45000]],p:v=>v[0]*v[1]+v[2],
+l:[['Скважина на песок','Для дачи и дома','от 2 800 ₽/м',well(75,'')],['Артезианская','Для постоянного проживания','от 3 300 ₽/м',well(105,'')],['Обустройство','Насос, автоматика, ввод в дом','от 45 000 ₽',well(85,'<path d="M106 34h50v-14h24v22h-74z" fill="var(--ac)"/>')]],
+a:'<svg viewBox="0 0 480 400" role="img" aria-label="Схема скважины в разрезе"><path fill="#bfe0ea" d="M0 0h480v130H0z"/><path fill="#7a9b5c" d="M0 122h480v16H0z"/><path fill="#c9ab7c" d="M0 138h480v80H0z"/><path fill="#a98a5e" d="M0 218c120-22 300 24 480 0v80H0z"/><path fill="#3f8fa8" d="M0 298c140-20 320 18 480 0v102H0z"/><path fill="#16211f" d="M150 60h16v290h-16z"/><path fill="#f3f1ec" d="M260 60l70-48 70 48v66H260z"/><path fill="#0b6e6e" d="M250 62l80-56 80 56-8 10-72-50-72 50z"/><path fill="#16211f" d="M314 84h32v42h-32zM160 110h100v8H160z"/><path fill="#fff" d="M154 312h8v30h-8z"/></svg>'},
+pam:{t:'Памятники из гранита',s:'Можно спокойно выбрать форму и размер, посчитать стоимость с установкой и задать вопросы, когда будет удобно.',lh:'Формы памятников',
+f:[['s','Форма',[['Прямая',28000],['Арка',33000],['С плечами',38000]]],['s','Размер стелы',[['80×40 см',1],['100×50 см',1.35],['120×60 см',1.8]]],['c','Установка',18000]],p:v=>v[0]*v[1]+v[2],
+l:[['Прямая','Строгая форма','от 28 000 ₽',stone('M65 30h70v98H65z')],['Арка','Верх с плавным закруглением','от 33 000 ₽',stone('M65 128V60a35 35 0 0 1 70 0v68z')],['С плечами','Классический силуэт','от 38 000 ₽',stone('M65 128V56h12c0-34 46-34 46 0h12v72z')]],
+a:'<svg viewBox="0 0 480 400" role="img" aria-label="Силуэты памятников"><path fill="#cfccd3" d="M0 300h480v100H0z"/><path fill="#5b5966" d="M60 300V170a50 50 0 0 1 100 0v130z"/><path fill="#3b3a46" d="M180 300V110h120v190z"/><path fill="#77747f" d="M320 300V190h20c0-50 60-50 60 0h20v110z"/><path fill="#8e8b95" d="M45 300h130v20H45zM165 300h150v24H165zM305 300h130v20H305z"/><path d="M205 150h70M205 170h50" stroke="#a9a6b2" stroke-width="3"/></svg>'},
+teh:{t:'Аренда спецтехники с экипажем',s:'Выберите машину и срок. Стоимость видно сразу, заявка уходит диспетчеру.',lh:'Техника',
+f:[['s','Машина',[['Экскаватор-погрузчик',18000],['Автокран 25 т',22000],['Самосвал',17000]]],['r','Смен',1,30,3],['c','Доставка техники',6000]],p:v=>v[0]*v[1]+v[2],
+l:[['Экскаватор-погрузчик','Траншеи, котлованы, погрузка','от 18 000 ₽/смена',mach('<path d="M50 70h70v35H50zM70 40h35v30H70zM120 75l40-35 8 8-34 45z"/>')],['Автокран 25 т','Монтаж и разгрузка','от 22 000 ₽/смена',mach('<path d="M40 85h120v20H40zM130 60h30v25h-30zM60 80l90-62 6 8-80 59z"/>')],['Самосвал','Песок, щебень, вывоз грунта','от 17 000 ₽/смена',mach('<path d="M40 50h80l-8 50H50zM125 65h35v38h-35zM45 100h115v8H45z"/>')]],
+a:'<svg viewBox="0 0 480 400" role="img" aria-label="Экскаватор на площадке"><path fill="#e2c68f" d="M0 310h480v90H0z"/><path fill="#c9a868" d="M330 310c30-60 90-60 130 0z"/><rect x="70" y="262" width="190" height="48" rx="24" fill="#1c1a12"/><path fill="#d97706" d="M90 190h160v66H90z"/><path fill="#b35c00" d="M105 120h80v70h-80z"/><path fill="#fff4dd" d="M116 132h56v42h-56z"/><path fill="none" stroke="#d97706" stroke-width="24" stroke-linejoin="round" d="M230 205l70-105 80 90"/><path fill="#1c1a12" d="M360 185h48l-10 54h-46z"/></svg>'}};
+const k=D[q.get('n')]?q.get('n'):'skv',d=D[k],b=(q.get('b')||'Ваша компания').slice(0,60),c=(q.get('city')||'').slice(0,40);
+document.body.className=k;document.title=b+': '+d.t.toLowerCase();$('b').textContent=b;$('c').textContent=c;$('h').textContent=d.t;$('s').textContent=d.s;$('lh').textContent=d.lh;$('art').innerHTML=d.a;
+$('flds').innerHTML=d.f.map((f,i)=>f[0]=='r'?`<div class="f"><label for="f${i}">${f[1]}: <output id="o${i}">${f[4]}</output></label><input type="range" id="f${i}" min="${f[2]}" max="${f[3]}" value="${f[4]}"></div>`:f[0]=='s'?`<div class="f"><label for="f${i}">${f[1]}</label><select id="f${i}">${f[2].map(o=>`<option value="${o[1]}">${o[0]}</option>`).join('')}</select></div>`:`<label class="chk"><input type="checkbox" id="f${i}" value="${f[2]}">${f[1]}</label>`).join('');
+const calc=()=>{const v=d.f.map((f,i)=>{const e=$('f'+i);if(f[0]=='r')$('o'+i).textContent=e.value;return f[0]=='c'?(e.checked?+e.value:0):+e.value});$('sum').textContent=rub(d.p(v))};$('flds').addEventListener('input',calc);calc();
+$('list').innerHTML=d.l.map(x=>`<div class="it">${x[3]}<h3>${x[0]}</h3><p>${x[1]}</p><strong>${x[2]}</strong></div>`).join('');
+$('fm').onsubmit=e=>{e.preventDefault();$('ok').style.display='block';$('ok').textContent='Так заявка придёт владельцу в мессенджер: '+d.t+', расчёт '+$('sum').textContent+'. Это пример, данные никуда не ушли.'};
+</script></body></html>
